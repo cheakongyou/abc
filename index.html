@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="km"><head><meta charset="utf-8">
 <title>រៀន ABC ចុចស្ដាប់</title>
-<meta name="claude:search" content="Tap-to-listen English lesson for Khmer beginners: the alphabet A to Z and a first greetings lesson. Tap a letter, word or whole sentence to hear it in English, at normal or slow speed, with Khmer reading and meaning beside it. Blue and white, large type, made for a phone. Also: talking ABC flashcards, phrasebook with audio.">
+<meta name="claude:search" content="Tap-to-listen English lesson for Khmer beginners: the alphabet A to Z and a first greetings lesson. Tap a letter, word or whole sentence to hear it in English, at normal or slow speed, with Khmer reading and meaning beside it. Blue and white, compact rows, made for a phone. Also: talking ABC flashcards, phrasebook with audio.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@700&family=Kantumruy+Pro:wght@400;700&display=swap">
@@ -9,35 +9,35 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1326);--ink:light-dark(#15171f,#f1f3fb);--b:light-dark(#1747c9,#9db4ff);--r:light-dark(#d42a20,#ff8a7d);--l:light-dark(#c9d3ee,#2f3b66);--hit:light-dark(#edf1fd,#1b2447);--on:light-dark(#ffe45c,#5a4b00);--g:light-dark(#4b5470,#a9b2d0);--band:#1747c9}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0}
-body{background:var(--bg);color:var(--ink);font:21px/1.5 "Kantumruy Pro","Khmer Sangam MN","Noto Sans Khmer",sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 "Kantumruy Pro","Khmer Sangam MN","Noto Sans Khmer",sans-serif;overflow-x:clip}
 .en{font-family:Andika,"Chalkboard SE","Comic Sans MS",sans-serif;font-weight:700}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:start;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--r);outline-offset:2px}
-header{background:var(--band);color:#fff;padding:18px 16px 14px}h1{font-size:34px;line-height:1.4}header p{font-size:20px}
-nav{position:sticky;top:0;z-index:2;background:var(--band);color:#fff;display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px 12px}
-nav button{min-height:46px;padding:4px 16px;border-radius:23px;border:2px solid #fff;font-size:19px;font-weight:700;white-space:nowrap}nav button[aria-pressed=true]{background:#fff;color:#1747c9}
+header{background:var(--band);color:#fff;padding:9px 14px 0}h1{font-size:22px;line-height:1.5}
+nav{position:sticky;top:0;z-index:2;background:var(--band);color:#fff;display:flex;gap:6px;padding:6px 14px 9px}
+nav button{min-height:44px;padding:2px 11px;border-radius:22px;border:1.5px solid #fff;font-size:16px;font-weight:700;white-space:nowrap}nav button[aria-pressed=true]{background:#fff;color:#1747c9}
 nav .gap{flex:1 0 0}
-main{max-width:1240px;margin:auto;padding:14px 16px 60px}section[hidden]{display:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
-.p{border-radius:14px;background:var(--hit);position:relative}.p.on{background:var(--on)}
-.card{display:grid;gap:6px}.a,.w{display:flex;align-items:center;width:100%;padding:6px 48px 6px 14px}
-.a{justify-content:space-between;gap:10px}.big{font-size:70px;line-height:1.25;color:var(--b);white-space:nowrap}.a strong{font-size:54px;line-height:1.6;white-space:nowrap}.W .big{font-size:56px}.W .a strong{font-size:29px}
-.w{gap:14px}.pic{font-size:62px;line-height:1.3;flex:none;width:78px;text-align:center}.zero{color:var(--b)}
-.wt b,.wt strong,.mean{display:block}.wt b{font-size:31px;line-height:1.3}.wt i{font-style:normal;color:var(--b)}.wt strong{font-size:38px;line-height:1.5}.mean{font-size:23px}
+main{max-width:1240px;margin:auto;padding:8px 14px 40px}section[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:7px 14px}
+.p{border-radius:10px;background:var(--hit);position:relative}.p.on{background:var(--on)}
+.card{display:grid;grid-template-columns:112px 1fr;gap:5px}
+.a{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px}.a .sp{display:none}
+.big{font-size:33px;line-height:1.2;color:var(--b);white-space:nowrap}.a strong{font-size:25px;line-height:1.5;white-space:nowrap}.W .a strong{font-size:17px;line-height:1.9}
+.w{display:flex;align-items:center;gap:9px;padding:4px 36px 4px 8px}.pic{font-size:35px;line-height:1.3;flex:none;width:44px;text-align:center}.zero{color:var(--b)}
+.wt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px}.wt b{flex:1 0 100%;font-size:20px;line-height:1.3}.wt i{font-style:normal;color:var(--b)}.wt strong{font-size:23px;line-height:1.5}.mean{font-size:17px}
 .v .big,.v .wt i{color:var(--r)}small{font-size:.8em;color:var(--g)}
-.sp{width:26px;height:26px;fill:var(--b);flex:none}.a .sp,.w .sp{position:absolute;right:12px;top:calc(50% - 13px)}.wv{fill:none;stroke:var(--b);stroke-width:2;stroke-linecap:round}
-h2{font-size:26px;color:var(--b);margin:26px 0 4px}section>h2:first-child{margin-top:6px}
-.s{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--l)}
-.all{width:54px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--band)}.all .sp{fill:#fff}.all .wv{stroke:#fff}.all em{font-style:normal;font-weight:700;font-size:23px;line-height:1.3;color:#fff}.all:has(.wB){background:#c4281f}.all.on{outline:4px solid light-dark(#e0b400,#ffe45c)}
-.tks{display:flex;flex-wrap:wrap;gap:6px}.tk{padding:3px 8px;min-width:46px}.tk b,.tk i{display:block;white-space:nowrap}.tk b{font-size:25px;line-height:1.35}.tk i{font-style:normal;font-weight:700;font-size:26px;line-height:1.55;color:var(--b)}.sl{color:var(--r);font-size:28px}
-.s p{font-size:23px;margin-top:5px}.s .note{font-size:18px;color:var(--r);margin:0}
-.tip{font-size:19px;color:var(--g);margin-bottom:12px}
-@media(max-width:620px){nav{display:grid;grid-template-columns:1fr 1fr}nav button{text-align:center}nav .gap{display:none}}
+.sp{width:20px;height:20px;fill:var(--b);flex:none}.w .sp{position:absolute;right:9px;top:calc(50% - 10px)}.wv{fill:none;stroke:var(--b);stroke-width:2;stroke-linecap:round}
+h2{font-size:19px;color:var(--b);margin:14px 0 0}section>h2:first-child{margin-top:0}
+.s{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:start;padding:7px 0;border-bottom:1px solid var(--l)}
+.all{width:44px;min-height:54px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--band)}.all .sp{fill:#fff}.all .wv{stroke:#fff}.all em{font-style:normal;font-weight:700;font-size:17px;line-height:1.4;color:#fff}.all:has(.wB){background:#c4281f}.all.on{outline:3px solid light-dark(#e0b400,#ffe45c)}
+.tks{display:flex;flex-wrap:wrap;gap:4px}.tk{padding:2px 6px;min-width:36px}.tk b,.tk i{display:block;white-space:nowrap}.tk b{font-size:18px;line-height:1.35}.tk i{font-style:normal;font-weight:700;font-size:18.5px;line-height:1.5;color:var(--b)}.sl{color:var(--r);font-size:20px}
+.s p{font-size:17.5px;margin-top:2px}.s .note{font-size:15px;color:var(--r);margin:0}
+.tip{font-size:15.5px;color:var(--g);margin-bottom:6px}
 </style></head><body>
-<header><h1>រៀនអង់គ្លេស ចុចស្ដាប់</h1><p>ចុចលើអក្សរ ពាក្យ ឬសូរអាន ដើម្បីឮសំឡេង</p></header>
-<nav><button id="t-abc" data-t="abc" aria-pressed="true">ABC</button><button id="t-lesson-1" data-t="lesson-1" aria-pressed="false">មេរៀនទី ១</button><span class="gap"></span><button id="slow" aria-pressed="false">អានយឺត</button><button id="auto" aria-pressed="false">ស្ដាប់ទាំងអស់</button></nav>
+<header><h1>រៀនអង់គ្លេស ចុចស្ដាប់</h1></header>
+<nav><button id="t-abc" data-t="abc" aria-pressed="true">ABC</button><button id="t-lesson-1" data-t="lesson-1" aria-pressed="false">មេរៀនទី ១</button><span class="gap"></span><button id="slow" aria-pressed="false">យឺត</button><button id="auto" aria-pressed="false">▶ ទាំងអស់</button></nav>
 <main>
-<section id="p-abc"><p class="tip">ពណ៌ក្រហមជាស្រៈ។ អក្សរខ្មែរតូច អានស្រាលៗ។</p><div class="grid"><article class="card v">
+<section id="p-abc"><p class="tip">ចុចអក្សរ ឬពាក្យ ដើម្បីស្ដាប់។ ពណ៌ក្រហមជាស្រៈ។</p><div class="grid"><article class="card v">
 <button class="p a" data-c="l-a"><b class="big en" lang="en">Aa</b><strong>អេ</strong><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
 <button class="p w" data-c="w-apple"><span class="pic">🍎</span><span class="wt"><b class="en" lang="en"><i>A</i>pple</b><strong>អែប-ភើល</strong><span class="mean">ផ្លែប៉ោម</span></span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button></article><article class="card">
 <button class="p a" data-c="l-b"><b class="big en" lang="en">Bb</b><strong>ប៊ី</strong><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
@@ -90,7 +90,7 @@ h2{font-size:26px;color:var(--b);margin:26px 0 4px}section>h2:first-child{margin
 <button class="p w" data-c="w-yellow"><span class="pic">🟡</span><span class="wt"><b class="en" lang="en"><i>Y</i>ellow</b><strong>យេ-ឡូ</strong><span class="mean">ពណ៌លឿង</span></span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button></article><article class="card">
 <button class="p a" data-c="l-z"><b class="big en" lang="en">Zz</b><strong>ហ្ស៊ី</strong><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
 <button class="p w" data-c="w-zero"><span class="pic zero en">0</span><span class="wt"><b class="en" lang="en"><i>Z</i>ero</b><strong>ហ្ស៊ី-រ៉ូ</strong><span class="mean">លេខសូន្យ</span></span><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button></article></div></section>
-<section id="p-lesson-1" hidden><p class="tip">ចុចប៊ូតុងខាងឆ្វេង ឮទាំងប្រយោគ។ ចុចពាក្យ ឮតែពាក្យនោះ។</p><h2>ថ្ងៃខែ និងស្វាគមន៍</h2><article class="s"><button class="p all" data-c="s-today-is-wednesday-the-23rd-of-december-2026" aria-label="ស្ដាប់ទាំងប្រយោគ៖ Today is Wednesday, the 23rd of December 2026."><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+<section id="p-lesson-1" hidden><p class="tip">ប៊ូតុងឆ្វេង = ទាំងប្រយោគ។ ចុចពាក្យ = មួយពាក្យ។</p><h2>ថ្ងៃខែ និងស្វាគមន៍</h2><article class="s"><button class="p all" data-c="s-today-is-wednesday-the-23rd-of-december-2026" aria-label="ស្ដាប់ទាំងប្រយោគ៖ Today is Wednesday, the 23rd of December 2026."><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
 <div><div class="tks"><button class="p tk" data-c="w-today"><b class="en" lang="en">Today</b><i>ធូ-ដេ</i></button><button class="p tk" data-c="w-is"><b class="en" lang="en">is</b><i>អ៊ី<small>ស</small></i></button><button class="p tk" data-c="w-wednesday"><b class="en" lang="en">Wednesday,</b><i>វែន<small>ស</small>-ដេ</i></button><button class="p tk" data-c="w-the"><b class="en" lang="en">the</b><i>ឌឺ</i></button><button class="p tk" data-c="w-23rd"><b class="en" lang="en">23rd</b><i>ធ្វែន-ធី-ធើ<small>ដ</small></i></button><button class="p tk" data-c="w-of"><b class="en" lang="en">of</b><i>អ<small>វ</small></i></button><button class="p tk" data-c="w-december"><b class="en" lang="en">December</b><i>ឌី-សែម-ប៊ើ</i></button><button class="p tk" data-c="w-2026"><b class="en" lang="en">2026.</b><i>ធ្វែន-ធី ធ្វែន-ធី-ស៊ិក<small>ស</small></i></button></div><p>ថ្ងៃនេះ ជាថ្ងៃពុធ ទី២៣ ខែធ្នូ ឆ្នាំ២០២៦</p></div></article><article class="s"><button class="p all" data-c="s-lesson-1-welcome" aria-label="ស្ដាប់ទាំងប្រយោគ៖ Lesson 1: Welcome!"><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
 <div><div class="tks"><button class="p tk" data-c="w-lesson"><b class="en" lang="en">Lesson</b><i>លេ-សឹន</i></button><button class="p tk" data-c="w-1"><b class="en" lang="en">1:</b><i>វ៉ាន់</i></button><button class="p tk" data-c="w-welcome"><b class="en" lang="en">Welcome!</b><i>វែល-ខឹម</i></button></div><p>មេរៀនទី ១៖ សូមស្វាគមន៍!</p></div></article><h2>សួរឈ្មោះពេញ</h2><article class="s"><button class="p all" data-c="s-what-is-your-full-name" aria-label="ស្ដាប់ទាំងប្រយោគ៖ What is your full name?"><em class="wA">A</em><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
 <div><div class="tks"><button class="p tk" data-c="w-what"><b class="en" lang="en">What</b><i>វ៉ត់</i></button><button class="p tk" data-c="w-is"><b class="en" lang="en">is</b><i>អ៊ី<small>ស</small></i></button><button class="p tk" data-c="w-your"><b class="en" lang="en">your</b><i>យ័រ</i></button><button class="p tk" data-c="w-full"><b class="en" lang="en">full</b><i>ហ្វ៊ុល</i></button><button class="p tk" data-c="w-name"><b class="en" lang="en">name?</b><i>ណេម</i></button></div><p>តើអ្នកឈ្មោះពេញអ្វី?</p></div></article><article class="s"><button class="p all" data-c="s-my-full-name-is-ron-sreyem" aria-label="ស្ដាប់ទាំងប្រយោគ៖ My full name is Ron Sreyem."><em class="wB">B</em><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
@@ -129,7 +129,7 @@ let cur=null,queue=[],slow=false,timer=0;
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},load=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const url=c=>urls[c]??=URL.createObjectURL(new Blob([Uint8Array.from(atob(AU[c]),x=>x.charCodeAt(0))],{type:'audio/mpeg'}));
 const clear=()=>{cur?.classList.remove('on');cur=null};
-const stop=()=>{queue=[];clearTimeout(timer);snd.pause();clear();$('auto').setAttribute('aria-pressed','false');$('auto').textContent='ស្ដាប់ទាំងអស់'};
+const stop=()=>{queue=[];clearTimeout(timer);snd.pause();clear();$('auto').setAttribute('aria-pressed','false');$('auto').textContent='▶ ទាំងអស់'};
 const play=b=>{clear();cur=b;b.classList.add('on');snd.src=url(b.dataset.c);snd.preservesPitch=true;snd.defaultPlaybackRate=snd.playbackRate=slow?.65:1;
   snd.play().catch(e=>{if(e.name!=='AbortError')stop()})};
 const next=()=>{const b=queue.shift();if(!b)return stop();b.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});play(b)};
@@ -138,7 +138,7 @@ document.querySelector('main').addEventListener('click',e=>{const b=e.target.clo
 const setSlow=v=>{slow=v;$('slow').setAttribute('aria-pressed',v);snd.playbackRate=v?.65:1};
 $('slow').addEventListener('click',()=>{setSlow(!slow);save('slow',slow?1:0)});
 $('auto').addEventListener('click',()=>{if($('auto').getAttribute('aria-pressed')==='true')return stop();stop();
-  queue=[...document.querySelectorAll('section:not([hidden]) :is(.a,.w,.all)')];$('auto').setAttribute('aria-pressed','true');$('auto').textContent='ឈប់';next()});
+  queue=[...document.querySelectorAll('section:not([hidden]) :is(.a,.w,.all)')];$('auto').setAttribute('aria-pressed','true');$('auto').textContent='■ ឈប់';next()});
 const tab=t=>{stop();for(const b of document.querySelectorAll('[data-t]')){const o=b.dataset.t===t;b.setAttribute('aria-pressed',o);$('p-'+b.dataset.t).hidden=!o}save('tab',t)};
 for(const b of document.querySelectorAll('[data-t]'))b.addEventListener('click',()=>{tab(b.dataset.t);scrollTo(0,0);history.replaceState(null,'','#'+b.dataset.t)});
 const ok=t=>t==='abc'||t==='lesson-1',fromHash=()=>{const h=location.hash.slice(1);if(ok(h))tab(h)};
