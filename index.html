@@ -200,7 +200,7 @@ const HOWTO='បើក link នេះក្នុង Chrome (Android) ឬ Safari
 const DENY=['មិនទាន់អនុញ្ញាតមីក្រូហ្វូន','ចុច «អនុញ្ញាត» (Allow) ពេលវាសួរ ឬបើកមីក្រូហ្វូនក្នុង Settings របស់ browser។',HOWTO];
 const os=(navigator.userAgent.match(/Android [\d.]+|iPhone OS [\d_]+|iPad|Mac OS X|Windows/)||['?'])[0],br=(navigator.userAgent.match(/CriOS|FxiOS|EdgA?|SamsungBrowser|OPR|FBAN|Telegram|Firefox|Chrome|Safari/)||['?'])[0];
 /* When the browser cannot listen: say so, and offer to check inside the phone. */
-const IOS=/iPhone|iPad/.test(navigator.userAgent)||(/Mac OS X/.test(navigator.userAgent)&&!/Chrome|Firefox/.test(navigator.userAgent)),WAY2=!IOS;
+const IOS=/iPhone|iPad/.test(navigator.userAgent)||(/Mac OS X/.test(navigator.userAgent)&&!/Chrome|Firefox/.test(navigator.userAgent)),WAY2=!!(navigator.mediaDevices&&window.Worker);
 const offer=(m,code)=>sheet(m,line('h3','browser នេះស្ដាប់មិនបាន','bad'),...(IOS?[line('p','iPhone៖ បើក Settings → General → Keyboard → Enable Dictation រួចសាកក្នុង Safari ម្ដងទៀត។')]:[]),...(WAY2?[line('p','សាកវិធីទី ២៖ ថត ហើយពិនិត្យក្នុងទូរស័ព្ទផ្ទាល់។ ត្រូវទាញយកម្ដងគត់ ប្រហែល ៤៤ MB (គួរប្រើ Wi-Fi)។')]:[line('p',HOWTO)]),line('p',`${code} · ${os} · ${br}`,'code'),acts(m,['បិទ',closeSay],WAY2?['ម្ដងទៀត',()=>listen(m)]:again(m),...(WAY2?[['វិធីទី ២',()=>{save('ear','2');go(m)},'main']]:[])));
 const grade=(m,W,alts,url)=>{const v=judge(W,alts),no=W.filter((x,i)=>v[i]==='no');wipe();W.forEach((x,i)=>v[i]&&x.el.classList.add(v[i]));
   const heard=line('p','ឮថា៖ ');heard.append(line('b',alts[0].trim(),'en'));
@@ -236,7 +236,7 @@ const listen=m=>{stop();closeSay();wipe();if(!SR)return offer(m,'no-api');
 /* Way 2: record here, then recognise the words on this phone (Whisper, downloaded once). */
 const EAR=`import{pipeline,env}from'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';env.allowLocalModels=false;let p;const F={};
 const get=()=>p??=pipeline('automatic-speech-recognition','onnx-community/whisper-tiny.en',{dtype:'q8',device:'wasm',progress_callback:e=>{if(e.status==='progress'&&e.total){F[e.file]=[e.loaded,e.total];const v=Object.values(F);postMessage({got:v.reduce((a,x)=>a+x[0],0)})}}}).catch(e=>{p=null;throw e});
-onmessage=async({data:d})=>{try{const t=await get();if(!d.pcm)return postMessage({ready:1});const r=await t(d.pcm);postMessage({id:d.id,text:r.text})}catch(e){postMessage({id:d.id,err:String(e)})}}`;
+onmessage=async({data:d})=>{try{const t=await get();if(!d.pcm)return postMessage({ready:1});const r=await t(d.pcm,{max_new_tokens:80});postMessage({id:d.id,text:r.text})}catch(e){postMessage({id:d.id,err:String(e)})}}`;
 let ear=null,got=0,ready=false,seq=0;const asks={};
 const wake=()=>{if(ear)return;ear=new Worker(URL.createObjectURL(new Blob([EAR],{type:'text/javascript'})),{type:'module'});
   const fail=e=>{for(const k in asks){asks[k].no(e);delete asks[k]}ear?.terminate();ear=null;ready=false};ear.onerror=e=>fail(e.message||'worker');
@@ -261,9 +261,10 @@ const record=async m=>{stop();closeSay();wipe();const W=words(m),j=job={m,W,done
       let pk=0;for(const v of x)pk=Math.max(pk,Math.abs(v));let a=0,b=x.length-1;while(a<b&&Math.abs(x[a])<pk*.06)a++;while(b>a&&Math.abs(x[b])<pk*.06)b--;a=Math.max(0,a-3200);b=Math.min(x.length,b+4800);
       const y=new Float32Array(b-a+3200);for(let i=a;i<b;i++)y[i-a]=x[i]*.8/pk;
       const w=new DataView(new ArrayBuffer(44+y.length*2)),S=(p,t)=>[...t].forEach((c,i)=>w.setUint8(p+i,c.charCodeAt(0)));S(0,'RIFF');w.setUint32(4,36+y.length*2,true);S(8,'WAVEfmt ');w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true);w.setUint32(24,16000,true);w.setUint32(28,32000,true);w.setUint16(32,2,true);w.setUint16(34,16,true);S(36,'data');w.setUint32(40,y.length*2,true);y.forEach((v,i)=>w.setInt16(44+i*2,v*32767,true));
-      const text=await recognise(y);if(job!==j)return;drop(j);if(!/[a-z0-9]/i.test(text.replace(/\[.*?\]|\(.*?\)/g,'')))throw'silent';grade(m,W,[text],URL.createObjectURL(new Blob([w],{type:'audio/wav'})))}
-    catch(e){if(job!==j&&!(e==='silent'&&!job))return;drop(j);e==='silent'?bad(m,'មីក្រូហ្វូនមិនចាប់សំឡេង','ដាក់ទូរស័ព្ទជិតមាត់ ហើយអានឲ្យឮជាងនេះ។ កុំបិទរន្ធមីក្រូហ្វូនដោយដៃ។'):bad(m,'ពិនិត្យមិនបាន','ពិនិត្យអ៊ីនធឺណិត ហើយសាកម្ដងទៀត។',String(e?.message||e).slice(0,90))}
+      const text=await recognise(y);if(job!==j)return;drop(j);if(!/[a-z0-9]/i.test(text.replace(/\[.*?\]|\(.*?\)/g,'')))throw'silent';if(text.split(/\s+/).length>W.length*2+10)throw'noisy';grade(m,W,[text],URL.createObjectURL(new Blob([w],{type:'audio/wav'})))}
+    catch(e){if(job!==j&&job)return;if(j.done&&e!=='silent'&&e!=='noisy')return;if(box.hidden)return;drop(j);if(e==='noisy')return bad(m,'ឮមិនច្បាស់','មានសំឡេងផ្សេងលាយ។ បិទទូរទស្សន៍ ឬវីដេអូ ហើយអានម្ដងទៀត។');e==='silent'?bad(m,'មីក្រូហ្វូនមិនចាប់សំឡេង','ដាក់ទូរស័ព្ទជិតមាត់ ហើយអានឲ្យឮជាងនេះ។ កុំបិទរន្ធមីក្រូហ្វូនដោយដៃ។'):bad(m,'ពិនិត្យមិនបាន','ពិនិត្យអ៊ីនធឺណិត ហើយសាកម្ដងទៀត។',String(e?.message||e).slice(0,90))}
     finally{clearInterval(dl)}};
+  j.keep=[st,src,sp,cx]; /* Safari drops audio nodes nobody holds */
   src.connect(sp);sp.connect(cx.destination)};
 const go=m=>load('ear')==='2'&&WAY2?record(m):listen(m);
 document.querySelector('main').addEventListener('click',e=>{const m=e.target.closest('.mic');if(m){if(job?.m===m)end();else go(m)}else if(e.target.closest('.p'))closeSay()});
