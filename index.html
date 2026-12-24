@@ -69,6 +69,7 @@ header{display:flex;align-items:center;gap:10px}header h1{flex:1}#t-game{min-hei
 #ga.say{display:block;padding:10px 0 4px}#ga #gm{width:116px;height:116px;border-radius:58px;margin:auto;padding:0;background:var(--band);border:0}#gm svg{width:58px;height:58px;stroke:#fff}#gm svg path:first-child{fill:#fff}#ga #gm.rec{background:#c4281f}#ga #gm.y{background:#157a3c}#ga #gm.y::after{color:#fff;right:16px;top:8px}
 @media(max-height:740px){#ga.say{padding:4px 0 0}#ga #gm{width:96px;height:96px}}
 #gq .sp{width:92px;height:92px}#ga .en{font-size:40px;line-height:1.3}@media(max-height:740px){#gq .sp{width:66px;height:66px}#ga .en{font-size:34px}}
+#gf button{font:inherit;font-size:15px;min-height:36px;padding:2px 12px;border:1.5px solid currentColor;border-radius:18px;background:none;color:var(--band);white-space:nowrap}
 </style></head><body>
 <header><h1>រៀនអង់គ្លេស ចុចស្ដាប់</h1><button id="t-game" data-t="game" aria-pressed="false">🎮 ហ្គេម</button></header>
 <nav><button id="t-abc" data-t="abc" aria-pressed="true">ABC</button><button id="t-lesson-1" data-t="lesson-1" aria-pressed="false">មេរៀនទី ១</button><span class="gap"></span><button id="slow" aria-pressed="false">យឺត</button><button id="auto" aria-pressed="false">▶ ទាំងអស់</button></nav>
@@ -233,7 +234,7 @@ const denied=async m=>{let none=false,given=false;try{const d=await navigator.me
   if(none)return sheet(m,line('h3','ម៉ាស៊ីននេះគ្មានមីក្រូហ្វូន','bad'),line('p','បើក link នេះក្នុងទូរស័ព្ទ ទើបនិយាយបាន ឬដោតកាសមានមីក្រូហ្វូន។'),...(game?[line('p','លើម៉ាស៊ីននេះ លេង 👀 ឬ 👂 បានធម្មតា។')]:[]),acts(m,shut,...(game?[['លេង 👂 រកអក្សរ',()=>{closeSay();document.querySelector('[data-g=hear]').click()},'main']]:[])));
   const how=given?(PHONE?'បើក Settings របស់ទូរស័ព្ទ → Apps → browser នេះ → Microphone → បើក។':'Mac៖ System Settings → Privacy & Security → Microphone → បើកឲ្យ browser នេះ។'):IOS&&PHONE?'ចុចរូបក្នុងរបារអាសយដ្ឋាន → Website Settings → Microphone → Allow។':'ចុចរូបខាងឆ្វេងអាសយដ្ឋាន (ខាងលើ) → Microphone → បើក (Allow)។';
   sheet(m,line('h3',given?'ម៉ាស៊ីនបិទមីក្រូហ្វូន':'មិនទាន់អនុញ្ញាតមីក្រូហ្វូន','bad'),line('p','១. '+how),line('p','២. ចុច «ផ្ទុកទំព័រឡើងវិញ» ខាងក្រោម។'),...(PHONE?[line('p',HOWTO)]:[]),acts(m,shut,re))};
-const grade=(m,W,alts,url)=>{const v=judge(W,alts),no=W.filter((x,i)=>v[i]==='no');wipe();if(m.id==='gm')return spoken(!no.length,alts[0]);W.forEach((x,i)=>v[i]&&x.el.classList.add(v[i]));
+const grade=(m,W,alts,url)=>{const v=judge(W,alts),no=W.filter((x,i)=>v[i]==='no');wipe();if(m.id==='gm')return spoken(!no.length,alts[0],url);W.forEach((x,i)=>v[i]&&x.el.classList.add(v[i]));
   const heard=line('p','ឮថា៖ ');heard.append(line('b',alts[0].trim(),'en'));
   const hear=['ស្ដាប់',()=>{closeSay();m.closest('article').querySelector(m.dataset.k==='l'?'.a':'.all,.w').click()}],mine=url?[['សំឡេងខ្ញុំ',()=>{stop();snd.src=url;snd.playbackRate=1;snd.play().catch(()=>{})}]]:[['បិទ',closeSay]];
   const shut=line('button','✕','x');shut.type='button';shut.setAttribute('aria-label','បិទ');shut.addEventListener('click',closeSay);
@@ -267,38 +268,46 @@ const listen=m=>{stop();closeSay();wipe();if(!SR)return offer(m,'no-api');
   try{rec.start()}catch{j.err='start';finish()}};
 
 /* Way 2: record here, then recognise the words on this phone (Whisper, downloaded once). */
-const EAR=`import{pipeline,env}from'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';env.allowLocalModels=false;let p;const F={};
+const EAR=`import{pipeline,env,Tensor}from'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';env.allowLocalModels=false;let p;const F={};
 const get=()=>p??=pipeline('automatic-speech-recognition','onnx-community/whisper-tiny.en',{dtype:'q8',device:'wasm',progress_callback:e=>{if(e.status==='progress'&&e.total){F[e.file]=[e.loaded,e.total];const v=Object.values(F);postMessage({got:v.reduce((a,x)=>a+x[0],0)})}}}).catch(e=>{p=null;throw e});
-onmessage=async({data:d})=>{try{const t=await get();if(!d.pcm)return postMessage({ready:1});const r=await t(d.pcm,{max_new_tokens:80});postMessage({id:d.id,text:r.text})}catch(e){postMessage({id:d.id,err:String(e)})}}`;
+onmessage=async({data:d})=>{try{const t=await get();if(!d.pcm)return postMessage({ready:1});const r=await t(d.pcm,{max_new_tokens:80});let rank='';if(d.abc){const enc=x=>t.tokenizer.encode(x,{add_special_tokens:false}),ids=[50360,...enc(' A, B, C, D, E, F, G.'),50257,50362],o=await t.model({...await t.processor(d.pcm),decoder_input_ids:new Tensor('int64',BigInt64Array.from(ids.map(BigInt)),[1,ids.length])}),[,T,S]=o.logits.dims,z=o.logits.data.slice((T-1)*S,T*S);let m=-1e9;for(const q of z)m=Math.max(m,q);let s=0;for(const q of z)s+=Math.exp(q-m);const M=[-5.3,-5.2,-5.5,-5.9,-5.8,-7.7,-7.5,-7.3,-6.4,-8.6,-6.7,-8.1,-7.2,-7.0,-7.1,-7.1,-9.1,-7.4,-7.2,-7.4,-6.2,-6.7,-8.3,-7.5,-7.5,-8.2],v=Object.entries(d.abc).map(([l,w],i)=>{let x=0;for(const u of w)for(const k of new Set([' '+u,' '+u[0].toUpperCase()+u.slice(1),u,u[0].toUpperCase()+u.slice(1)])){const e=enc(k);if(e.length===1)x+=Math.exp(z[e[0]]-m)}return[l,Math.log(x/s+1e-13)-M[i]]});rank=v.sort((a,b)=>b[1]-a[1]).map(x=>x[0]).join('')}postMessage({id:d.id,text:r.text,rank})}catch(e){postMessage({id:d.id,err:String(e)})}}`;
 let ear=null,got=0,ready=false,seq=0;const asks={};
 const wake=()=>{if(ear)return;ear=new Worker(URL.createObjectURL(new Blob([EAR],{type:'text/javascript'})),{type:'module'});
   const fail=e=>{for(const k in asks){asks[k].no(e);delete asks[k]}ear?.terminate();ear=null;ready=false};ear.onerror=e=>fail(e.message||'worker');
-  ear.onmessage=({data:d})=>{if(d.got)got=d.got;else if(d.ready)ready=true;else if(d.id===undefined)fail(d.err);else if(asks[d.id]){d.err?asks[d.id].no(d.err):asks[d.id].yes(d.text);delete asks[d.id]}};ear.postMessage({})};
-const recognise=pcm=>new Promise((yes,no)=>{wake();const id=++seq;asks[id]={yes,no};ear.postMessage({id,pcm},[pcm.buffer])});
+  ear.onmessage=({data:d})=>{if(d.got)got=d.got;else if(d.ready)ready=true;else if(d.id===undefined)fail(d.err);else if(asks[d.id]){d.err?asks[d.id].no(d.err):asks[d.id].yes(d);delete asks[d.id]}};ear.postMessage({})};
+/* For a lone letter the phone also ranks all 26 letters, so an accent does not have to spell an English word. */
+const ABC=Object.fromEntries(Object.entries(LET).map(([l,w])=>[l,[l,...w.split(' ').filter(Boolean),...(l==='w'?['double']:[])]]));
+const recognise=(pcm,abc)=>new Promise((yes,no)=>{wake();const id=++seq;asks[id]={yes,no};ear.postMessage({id,pcm,abc},[pcm.buffer])});
+/* Raw sound in small pieces. The worklet runs on the audio thread, so a busy phone does not leave holes in the recording; older browsers use the script node. */
+const TAPE=`registerProcessor('tape',class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.n=0}process(i){const c=i[0]&&i[0][0];if(c)for(const x of c){this.b[this.n++]=x;if(this.n===2048){this.port.postMessage(this.b);this.b=new Float32Array(2048);this.n=0}}return true}})`;
+const tape=async(cx,got)=>{if(cx.audioWorklet&&window.AudioWorkletNode){const u=URL.createObjectURL(new Blob([TAPE],{type:'text/javascript'}));try{await cx.audioWorklet.addModule(u);const n=new AudioWorkletNode(cx,'tape');n.port.onmessage=e=>got(e.data);return n}catch{}finally{URL.revokeObjectURL(u)}}
+  const n=cx.createScriptProcessor(2048,1,1);n.onaudioprocess=e=>got(new Float32Array(e.inputBuffer.getChannelData(0)));return n};
 const record=async m=>{stop();closeSay();wipe();const W=words(m),j=job={m,W,done:false};
   busy(m,'កំពុងបើកមីក្រូហ្វូន…');let st;const cx=new(window.AudioContext||window.webkitAudioContext)();cx.resume();
   const off=()=>{st?.getTracks().forEach(t=>t.stop());if(cx.state!=='closed')cx.close().catch(()=>{})};
   try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){off();if(job!==j)return;drop(j);return ['NotAllowedError','NotFoundError'].includes(e?.name)||!navigator.mediaDevices?denied(m):bad(m,'រកមីក្រូហ្វូនមិនឃើញ','បិទកម្មវិធីផ្សេងដែលកំពុងប្រើមីក្រូហ្វូន។',String(e?.name))}
   if(job!==j)return off();
-  wake();const SRATE=cx.sampleRate,parts=[],src=cx.createMediaStreamSource(st),sp=cx.createScriptProcessor(2048,1,1);
+  wake();const SRATE=cx.sampleRate,parts=[],src=cx.createMediaStreamSource(st);let feed=()=>{};const sp=await tape(cx,d=>feed(d));if(job!==j)return off();
   const bar=line('div','','bar');bar.append(line('i',''));m.classList.add('rec');
   sheet(m,line('h3','កំពុងថត… '+say(W)),ask(W),bar,acts(m,['បោះបង់',closeSay],['រួចហើយ',()=>end(),'main']));if(m.id!=='gm')m.closest('article').scrollIntoView({block:'center'});
   let n=0,last=0,floor=0,top=0;
-  sp.onaudioprocess=e=>{if(job!==j||j.done)return off();const d=e.inputBuffer.getChannelData(0);parts.push(new Float32Array(d));n+=d.length;let v=0;for(const x of d)v+=x*x;v=Math.sqrt(v/d.length);top=Math.max(top,v);
+  feed=d=>{if(job!==j||j.done)return off();parts.push(d);n+=d.length;let v=0;for(const x of d)v+=x*x;v=Math.sqrt(v/d.length);top=Math.max(top,v);
     bar.firstChild.style.width=Math.min(100,Math.sqrt(v)*180)+'%';const t=n/SRATE;floor=t<.25?Math.max(.006,Math.min(.03,v*2.5)):floor||.006;if(t>=.25&&v>floor)last=t;if((last&&t-last>2.3)||t>25||(!last&&t>9))j.halt()};
   j.quiet=setTimeout(()=>{if(!n&&job===j){off();drop(j);bad(m,'មីក្រូហ្វូនមិនដំណើរការ','បិទកម្មវិធីផ្សេងដែលកំពុងប្រើមីក្រូហ្វូន រួចបើកទំព័រនេះម្ដងទៀត។',`${cx.state} · ${os} · ${br}`)}},4000);
-  j.halt=async()=>{j.halt=()=>{};clearTimeout(j.quiet);sp.onaudioprocess=null;off();m.classList.remove('rec');
+  j.halt=async()=>{j.halt=()=>{};clearTimeout(j.quiet);feed=()=>{};off();m.classList.remove('rec');
     const h=busy(m,'កំពុងពិនិត្យ…'),dl=setInterval(()=>{h.textContent=ready?'កំពុងពិនិត្យ…':`កំពុងទាញយក ${Math.round(got/1e6)} / 44 MB… (ម្ដងគត់)`},300);
     try{if(!n||top<.004)throw'silent';const oc=new OfflineAudioContext(1,Math.ceil(n/SRATE*16000),16000),ab=oc.createBuffer(1,n,SRATE),ch=ab.getChannelData(0);let o=0;for(const p of parts){ch.set(p,o);o+=p.length}
       const s=oc.createBufferSource();s.buffer=ab;s.connect(oc.destination);s.start();const x=(await new Promise((y,z)=>{oc.oncomplete=e=>y(e.renderedBuffer);oc.startRendering()?.catch?.(z)})).getChannelData(0);
       let pk=0;for(const v of x)pk=Math.max(pk,Math.abs(v));let a=0,b=x.length-1;while(a<b&&Math.abs(x[a])<pk*.06)a++;while(b>a&&Math.abs(x[b])<pk*.06)b--;a=Math.max(0,a-3200);b=Math.min(x.length,b+4800);
       const y=new Float32Array(b-a+3200);for(let i=a;i<b;i++)y[i-a]=x[i]*.8/pk;
       const w=new DataView(new ArrayBuffer(44+y.length*2)),S=(p,t)=>[...t].forEach((c,i)=>w.setUint8(p+i,c.charCodeAt(0)));S(0,'RIFF');w.setUint32(4,36+y.length*2,true);S(8,'WAVEfmt ');w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true);w.setUint32(24,16000,true);w.setUint32(28,32000,true);w.setUint16(32,2,true);w.setUint16(34,16,true);S(36,'data');w.setUint32(40,y.length*2,true);y.forEach((v,i)=>w.setInt16(44+i*2,v*32767,true));
-      const text=await recognise(y);if(job!==j)return;drop(j);if(!/[a-z0-9]/i.test(text.replace(/\[.*?\]|\(.*?\)/g,'')))return unclear(m,URL.createObjectURL(new Blob([w],{type:'audio/wav'})),`2 empty ${(n/SRATE).toFixed(1)}s ${top.toFixed(3)} · ${os} · ${br}`);if(norm(text).filter((x,i,q)=>x!==q[i-1]).length>W.length*2+10)throw'noisy';grade(m,W,[text],URL.createObjectURL(new Blob([w],{type:'audio/wav'})))}
+      const lone=W.length===1&&W[0].w[0]==='='?W[0].w[1]:'',got=await recognise(y,lone?ABC:null);let text=got.text;if(job!==j)return;drop(j);if(!/[a-z0-9]/i.test(text.replace(/\[.*?\]|\(.*?\)/g,'')))return unclear(m,URL.createObjectURL(new Blob([w],{type:'audio/wav'})),`2 empty ${(n/SRATE).toFixed(1)}s ${top.toFixed(3)} · ${os} · ${br}`);if(norm(text).filter((x,i,q)=>x!==q[i-1]).length>W.length*2+10)throw'noisy';if(lone&&got.rank)text=(!judge(W,[text]).includes('no')||got.rank.slice(0,3).includes(lone)?lone:got.rank[0]).toUpperCase();grade(m,W,[text],URL.createObjectURL(new Blob([w],{type:'audio/wav'})))}
     catch(e){if(job!==j&&job)return;if(j.done&&e!=='silent'&&e!=='noisy')return;if(box.hidden)return;drop(j);if(e==='noisy')return bad(m,'ឮមិនច្បាស់','មានសំឡេងផ្សេងលាយ។ បិទទូរទស្សន៍ ឬវីដេអូ ហើយអានម្ដងទៀត។');e==='silent'?bad(m,'មីក្រូហ្វូនមិនចាប់សំឡេង','ដាក់ទូរស័ព្ទជិតមាត់ ហើយអានឲ្យឮជាងនេះ។ កុំបិទរន្ធមីក្រូហ្វូនដោយដៃ។',`2 quiet ${top.toFixed(3)} · ${os} · ${br}`):bad(m,'ពិនិត្យមិនបាន','ពិនិត្យអ៊ីនធឺណិត ហើយសាកម្ដងទៀត។',String(e?.message||e).slice(0,90))}
     finally{clearInterval(dl)}};
   j.keep=[st,src,sp,cx]; /* Safari drops audio nodes nobody holds */
   src.connect(sp);sp.connect(cx.destination)};
+/* 2026-12-24: the browser's own listening was changed for single letters on Android, so phones that had given up on it try it once more. */
+if(/Android/.test(os)&&load('ear')==='2'&&!load('ear1')){save('ear','')}save('ear1','1');
 const go=m=>load('ear')==='2'&&WAY2?record(m):listen(m);
 document.querySelector('main').addEventListener('click',e=>{const m=e.target.closest('.mic');if(m){if(job?.m===m)end();else go(m)}else if(e.target.closest('.p'))closeSay()});
 document.querySelector('nav').addEventListener('click',()=>{closeSay();wipe()});
@@ -326,8 +335,9 @@ const settle=()=>{gq.done=true;for(const b of $('ga').children){b.disabled=true;
   if(!gq.miss)G.w[gq.l.c]=Math.max(2,(G.w[gq.l.c]??3)-1);$('gr').textContent=km(right);$('gk').textContent=km(run);save('game',JSON.stringify(G));face();hearIt(gq.l);gt=setTimeout(ask1,gq.miss?3000:2000)};
 const win=()=>{if(!gq.miss){right++;run++}tell(run&&run%10===0?`ត្រូវ ${km(run)} ដងជាប់គ្នា! ពូកែណាស់ 👏`:'✓ ត្រូវហើយ!','y');settle()};
 /* Spoken answer. The second miss gives the name away, so nobody gets stuck. */
-const spoken=(good,heard)=>{closeSay();if(gq.done)return;if(good)return win();missed();const h=heard.trim().slice(0,24);
-  if(gq.miss>1||gq.told){tell(`✕ ឮថា «${h}»។ ស្ដាប់ រួចអានតាម`,'n');reveal()}else tell(`✕ ឮថា «${h}»។ សាកម្ដងទៀត`,'n')};
+const mine=url=>{if(!url)return;const b=document.createElement('button');b.type='button';b.textContent='▶ សំឡេងខ្ញុំ';b.addEventListener('click',()=>{stop();snd.src=url;snd.playbackRate=1;snd.play().catch(()=>{})});$('gf').append(' ',b)};
+const spoken=(good,heard,url)=>{closeSay();if(gq.done)return;if(good)return win();missed();const h=heard.trim().slice(0,24);
+  if(gq.miss>1||gq.told){tell(`✕ ឮថា «${h}»។ ស្ដាប់ រួចអានតាម`,'n');reveal()}else tell(`✕ ឮថា «${h}»។ សាកម្ដងទៀត`,'n');mine(url)};
 $('ga').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||gq.done||b.id==='gm')return;
   if(b.dataset.l===gq.l.c)win();else{b.classList.add('n');b.disabled=true;missed();tell('✕ មិនមែនទេ សាកម្ដងទៀត','n');if(G.mode==='hear')hearIt(gq.l)}});
 $('gh').addEventListener('click',()=>{if(gq.done)return;closeSay();if(gq.told)return ask1();missed();if(G.mode==='say'){tell('ស្ដាប់ រួចចុច 🎤 អានតាម');return reveal()}tell('ចាំមើល៖ នេះជាចម្លើយ','n');settle()});
