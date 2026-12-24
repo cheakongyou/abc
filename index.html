@@ -209,7 +209,7 @@ const align=(W,H)=>{const n=W.length,m=H.length,d=Array.from({length:n+1},()=>ne
 const judge=(W,alts)=>{const hit=new Set();for(const a of alts)for(const i of align(W.map(x=>x.w),norm(a)))hit.add(i);
   const segs=[...new Set(W.map(x=>x.seg))],full=segs.length>1&&segs.some(s=>W.every((x,i)=>x.seg!==s||hit.has(i)));
   return W.map((x,i)=>hit.has(i)?'ok':x.opt||full?'':'no')};
-let job=null,heardOnce=false;
+let job=null;
 const words=m=>{if(m.id==='gm')return[{w:'='+gq.l.c.slice(2),seg:0,el:$('gq'),c:gq.l.c,show:gq.l.t[0]}];const a=m.closest('article'),w=a.querySelector('.w[data-c]');if(m.dataset.k==='l'){const e=a.querySelector('.a'),t=e.dataset.c.slice(2);return[{w:'='+t,seg:0,el:e,c:e.dataset.c,show:t.toUpperCase()}]}if(w)return[{w:want(w.querySelector('b').textContent),seg:0,el:w,c:w.dataset.c,show:w.querySelector('b').textContent}];
   let seg=0;const r=[];for(const e of a.querySelector('.tks').children){if(e.matches('.sl')){seg++;continue}const t=e.querySelector('b').textContent,w=want(t);r.push({w,seg,el:e,c:e.dataset.c,show:t,opt:NAMES.includes(w)||t.startsWith('(')})}return r};
 const line=(t,x,c)=>{const e=document.createElement(t);if(c)e.className=c;e.textContent=x;return e};
@@ -224,7 +224,7 @@ const DENY=['មិនទាន់អនុញ្ញាតមីក្រូហ�
 const os=(navigator.userAgent.match(/Android [\d.]+|iPhone OS [\d_]+|iPad|Mac OS X|Windows/)||['?'])[0],br=(navigator.userAgent.match(/CriOS|FxiOS|EdgA?|SamsungBrowser|OPR|FBAN|Telegram|Firefox|Chrome|Safari/)||['?'])[0];
 /* When the browser cannot listen: say so, and offer to check inside the phone. */
 const IOS=/iPhone|iPad/.test(navigator.userAgent)||(/Mac OS X/.test(navigator.userAgent)&&!/Chrome|Firefox/.test(navigator.userAgent)),WAY2=!!(navigator.mediaDevices&&window.Worker);
-const offer=(m,code)=>sheet(m,line('h3','browser នេះស្ដាប់មិនបាន','bad'),...(IOS?[line('p','iPhone៖ បើក Settings → General → Keyboard → Enable Dictation រួចសាកក្នុង Safari ម្ដងទៀត។')]:[]),...(WAY2?[line('p','សាកវិធីទី ២៖ ថត ហើយពិនិត្យក្នុងទូរស័ព្ទផ្ទាល់។ ត្រូវទាញយកម្ដងគត់ ប្រហែល ៤៤ MB (គួរប្រើ Wi-Fi)។')]:[line('p',HOWTO)]),line('p',`${code} · ${os} · ${br}`,'code'),acts(m,['បិទ',closeSay],WAY2?['ម្ដងទៀត',()=>listen(m)]:again(m),...(WAY2?[['វិធីទី ២',()=>{save('ear','2');go(m)},'main']]:[])));
+const offer=(m,code)=>sheet(m,line('h3',/[ >](speech|sound)/.test(code)?'ឮសំឡេង តែចាប់ពាក្យមិនបាន':'browser នេះស្ដាប់មិនបាន','bad'),...(IOS?[line('p','iPhone៖ បើក Settings → General → Keyboard → Enable Dictation រួចសាកក្នុង Safari ម្ដងទៀត។')]:[]),...(WAY2?[line('p','សាកវិធីទី ២៖ ថត ហើយពិនិត្យក្នុងទូរស័ព្ទផ្ទាល់។ ត្រូវទាញយកម្ដងគត់ ប្រហែល ៤៤ MB (គួរប្រើ Wi-Fi)។')]:[line('p',HOWTO)]),line('p',`${code} · ${os} · ${br}`,'code'),acts(m,['បិទ',closeSay],WAY2?['ម្ដងទៀត',()=>listen(m)]:again(m),...(WAY2?[['វិធីទី ២',()=>{save('ear','2');go(m)},'main']]:[])));
 /* The microphone did not open: say why (none on this machine, not allowed here, or blocked by the system) and what to press. */
 const PHONE=/Android|iPhone|iPad/.test(navigator.userAgent)||(IOS&&navigator.maxTouchPoints>1);
 const denied=async m=>{let none=false,given=false;try{const d=await navigator.mediaDevices.enumerateDevices();none=!PHONE&&!d.some(x=>x.kind==='audioinput')}catch{}
@@ -241,20 +241,21 @@ const grade=(m,W,alts,url)=>{const v=judge(W,alts),no=W.filter((x,i)=>v[i]==='no
   const bw=line('div','','bw'),seen=new Set();for(const x of no){if(seen.has(x.c))continue;seen.add(x.c);const b=document.createElement('button');b.type='button';b.className='tk no';b.append(line('b',x.show.replace(/[.,?!:]$/,''),'en'));const r=x.el.querySelector('i:not(b i),strong');if(r)b.append(line('i',r.textContent));b.addEventListener('click',()=>{stop();steps=[{b:x.el,c:x.c}];next()});bw.append(b)}
   kids.push(line('h3',`✕ ខុស ${seen.size} ពាក្យ`.replace(/\d/g,d=>'០១២៣៤៥៦៧៨៩'[d]),'bad'),line('p','ចុចពាក្យខាងក្រោមដើម្បីស្ដាប់ រួចអានម្ដងទៀត។'),bw)}
   sheet(m,shut,...kids,heard,acts(m,...mine,hear,again(m)))};
+/* The voice was recorded but no word came out of it: let the learner hear it, and try the other way. */
+const unclear=(m,url,code)=>sheet(m,line('h3','ឮសំឡេងហើយ តែចាប់ពាក្យមិនច្បាស់','bad'),line('p','អាន ២ ដង យឺតៗ ឲ្យច្បាស់ ជិតទូរស័ព្ទ។'),line('p',code,'code'),acts(m,['សំឡេងខ្ញុំ',()=>{stop();snd.src=url;snd.playbackRate=1;snd.play().catch(()=>{})}],...(SR?[['វិធីទី ១',()=>{save('ear','');go(m)}]]:[]),again(m)));
 const drop=j=>{j.done=true;clearTimeout(j.quiet);clearTimeout(j.end);j.m.classList.remove('rec');if(job===j)job=null};
 const ask=W=>line('p',(W.length===1?[W[0],W[0]]:W).map(x=>x.show).join(' '),'q en'),say=W=>W.length===1?'អាន ២ ដង':'អានឥឡូវនេះ';
 const busy=(m,t)=>{const h=line('h3',t);sheet(m,h,acts(m,['បោះបង់',closeSay]));return h};
 
 /* Way 1: the browser's own speech recognition. */
 const finish=()=>{const j=job;if(!j||j.done||!j.rec)return;drop(j);try{j.rec.abort()}catch{}
-  if(j.alts.some(a=>a.trim())){heardOnce=true;return grade(j.m,j.W,j.alts)}
-  if(['not-allowed','service-not-allowed','audio-capture'].includes(j.err))return denied(j.m);
-  if(heardOnce)return bad(j.m,'មិនឮសំឡេងទេ','ដាក់ទូរស័ព្ទជិតមាត់ ហើយអានឲ្យឮជាងនេះ។');
-  offer(j.m,`${j.err||'none'} ${j.log.join('>')||'-'}`)};
+  if(j.alts.some(a=>a.trim()))return grade(j.m,j.W,j.alts);
+  if(['not-allowed','audio-capture'].includes(j.err))return denied(j.m);
+  offer(j.m,`1 ${j.err||'none'} ${j.log.join('>')||'-'}`)};
 const end=()=>{const j=job;if(!j||j.done)return;if(j.halt)return j.halt();try{j.rec.stop()}catch{}clearTimeout(j.quiet);clearTimeout(j.end);busy(j.m,'កំពុងពិនិត្យ…');j.end=setTimeout(finish,7000)};
 const listen=m=>{stop();closeSay();wipe();if(!SR)return offer(m,'no-api');
   const W=words(m),rec=new SR(),j=job={m,W,rec,alts:[],done:false,err:'',log:[]};
-  rec.lang='en-US';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=5;
+  rec.lang='en-US';rec.continuous=!(W.length===1&&/Android/.test(os));rec.interimResults=true;rec.maxAlternatives=5;
   const live=line('p','…','q en'),wait=ms=>{clearTimeout(j.quiet);j.quiet=setTimeout(end,ms)};
   for(const k of['start','audiostart','soundstart','speechstart','nomatch'])rec['on'+k]=()=>j.log.push(k.replace('start','')||'on');
   rec.onresult=e=>{if(j.done)return;const R=Array.from({length:e.results.length},(_,i)=>e.results[i]);j.alts=[0,1,2,3,4].map(k=>R.map(r=>(k<r.length?r[k]:r[0]).transcript).join(' '));live.textContent=j.alts[0].trim()||'…';
@@ -293,8 +294,8 @@ const record=async m=>{stop();closeSay();wipe();const W=words(m),j=job={m,W,done
       let pk=0;for(const v of x)pk=Math.max(pk,Math.abs(v));let a=0,b=x.length-1;while(a<b&&Math.abs(x[a])<pk*.06)a++;while(b>a&&Math.abs(x[b])<pk*.06)b--;a=Math.max(0,a-3200);b=Math.min(x.length,b+4800);
       const y=new Float32Array(b-a+3200);for(let i=a;i<b;i++)y[i-a]=x[i]*.8/pk;
       const w=new DataView(new ArrayBuffer(44+y.length*2)),S=(p,t)=>[...t].forEach((c,i)=>w.setUint8(p+i,c.charCodeAt(0)));S(0,'RIFF');w.setUint32(4,36+y.length*2,true);S(8,'WAVEfmt ');w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true);w.setUint32(24,16000,true);w.setUint32(28,32000,true);w.setUint16(32,2,true);w.setUint16(34,16,true);S(36,'data');w.setUint32(40,y.length*2,true);y.forEach((v,i)=>w.setInt16(44+i*2,v*32767,true));
-      const text=await recognise(y);if(job!==j)return;drop(j);if(!/[a-z0-9]/i.test(text.replace(/\[.*?\]|\(.*?\)/g,'')))throw'silent';if(norm(text).filter((x,i,q)=>x!==q[i-1]).length>W.length*2+10)throw'noisy';grade(m,W,[text],URL.createObjectURL(new Blob([w],{type:'audio/wav'})))}
-    catch(e){if(job!==j&&job)return;if(j.done&&e!=='silent'&&e!=='noisy')return;if(box.hidden)return;drop(j);if(e==='noisy')return bad(m,'ឮមិនច្បាស់','មានសំឡេងផ្សេងលាយ។ បិទទូរទស្សន៍ ឬវីដេអូ ហើយអានម្ដងទៀត។');e==='silent'?bad(m,'មីក្រូហ្វូនមិនចាប់សំឡេង','ដាក់ទូរស័ព្ទជិតមាត់ ហើយអានឲ្យឮជាងនេះ។ កុំបិទរន្ធមីក្រូហ្វូនដោយដៃ។'):bad(m,'ពិនិត្យមិនបាន','ពិនិត្យអ៊ីនធឺណិត ហើយសាកម្ដងទៀត។',String(e?.message||e).slice(0,90))}
+      const text=await recognise(y);if(job!==j)return;drop(j);if(!/[a-z0-9]/i.test(text.replace(/\[.*?\]|\(.*?\)/g,'')))return unclear(m,URL.createObjectURL(new Blob([w],{type:'audio/wav'})),`2 empty ${(n/SRATE).toFixed(1)}s ${top.toFixed(3)} · ${os} · ${br}`);if(norm(text).filter((x,i,q)=>x!==q[i-1]).length>W.length*2+10)throw'noisy';grade(m,W,[text],URL.createObjectURL(new Blob([w],{type:'audio/wav'})))}
+    catch(e){if(job!==j&&job)return;if(j.done&&e!=='silent'&&e!=='noisy')return;if(box.hidden)return;drop(j);if(e==='noisy')return bad(m,'ឮមិនច្បាស់','មានសំឡេងផ្សេងលាយ។ បិទទូរទស្សន៍ ឬវីដេអូ ហើយអានម្ដងទៀត។');e==='silent'?bad(m,'មីក្រូហ្វូនមិនចាប់សំឡេង','ដាក់ទូរស័ព្ទជិតមាត់ ហើយអានឲ្យឮជាងនេះ។ កុំបិទរន្ធមីក្រូហ្វូនដោយដៃ។',`2 quiet ${top.toFixed(3)} · ${os} · ${br}`):bad(m,'ពិនិត្យមិនបាន','ពិនិត្យអ៊ីនធឺណិត ហើយសាកម្ដងទៀត។',String(e?.message||e).slice(0,90))}
     finally{clearInterval(dl)}};
   j.keep=[st,src,sp,cx]; /* Safari drops audio nodes nobody holds */
   src.connect(sp);sp.connect(cx.destination)};
