@@ -59,13 +59,15 @@ body.said main{padding-bottom:300px}
 header{display:flex;align-items:center;gap:10px}header h1{flex:1}#t-game{min-height:44px;padding:2px 13px;border-radius:22px;border:1.5px solid #fff;font-size:16px;font-weight:700;white-space:nowrap}#t-game[aria-pressed=true]{background:#fff;color:#1747c9}
 #p-game{max-width:520px;margin:auto}.gm{display:grid;grid-template-columns:1fr 1fr;gap:7px}.gm button{min-height:46px;border-radius:23px;border:1.5px solid var(--b);color:var(--b);font-size:16px;font-weight:700;text-align:center;line-height:1.4;padding:3px 6px}.gm button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
 .gs{display:flex;justify-content:space-between;font-size:17px;margin:7px 2px}.gs b{color:var(--b);font-size:20px}
-#gq{width:100%;min-height:196px;border-radius:16px;background:var(--hit);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;text-align:center;cursor:default}#gq .en{font-size:92px;line-height:1.2;color:var(--b)}#gq.v .en{color:var(--r)}#gq .sp{width:92px;height:92px}#gq span{font-size:21px;min-height:36px;line-height:1.7}#gq span .en{font-size:21px;color:inherit;line-height:1.3}#gq.hear,#gq.done{cursor:pointer}
+#gq{width:100%;min-height:196px;border-radius:16px;background:var(--hit);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;text-align:center;cursor:default}#gq .en{font-size:92px;line-height:1.2;color:var(--b)}#gq.v .en{color:var(--r)}#gq span{font-size:21px;min-height:36px;line-height:1.7}#gq span .en{font-size:21px;color:inherit;line-height:1.3}#gq.done{cursor:pointer}
 #gf{min-height:32px;margin:6px 0;text-align:center;font-size:18px;font-weight:700}#gf.y{color:light-dark(#157a3c,#6fdc98)}#gf.n{color:var(--r)}
-#ga{display:grid;grid-template-columns:1fr 1fr;gap:9px}#ga button{min-height:84px;border-radius:14px;border:2px solid var(--l);text-align:center;font-size:32px;font-weight:700;line-height:1.7;padding:2px 4px;position:relative}#ga .en{font-size:40px;line-height:1.3}#ga small{font-size:.8em}
+#ga{display:grid;grid-template-columns:1fr 1fr;gap:9px}#ga button{min-height:84px;border-radius:14px;border:2px solid var(--l);text-align:center;font-size:32px;font-weight:700;line-height:1.7;padding:2px 4px;position:relative}#ga small{font-size:.8em}
 #ga button.long{font-size:23px}#ga .y{border-color:light-dark(#157a3c,#6fdc98);background:light-dark(#e2f6e9,#12382a)}#ga .n{border-color:var(--r);opacity:.55}#ga .y::after,#ga .n::after{content:"✓";position:absolute;top:0;right:9px;font:700 22px/1.4 sans-serif;color:light-dark(#157a3c,#6fdc98)}#ga .n::after{content:"✕";color:var(--r)}
 #gh{display:block;margin:12px auto 0;min-height:46px;padding:2px 24px;border-radius:23px;border:1.5px solid var(--b);color:var(--b);font-size:17px;font-weight:700}#gh:disabled{visibility:hidden}
 [hidden]{display:none!important}
-@media(max-height:740px){#gq{min-height:132px;padding:4px}#gq .en{font-size:66px}#gq .sp{width:66px;height:66px}#gq span,#gq span .en{font-size:19px}#gq span{min-height:32px}#ga{gap:7px}#ga button{min-height:66px;font-size:28px}#ga .en{font-size:34px}#ga button.long{font-size:21px}#gf{margin:3px 0}#gh{margin-top:8px}.gs{margin:4px 2px}}
+@media(max-height:740px){#gq{min-height:132px;padding:4px}#gq .en{font-size:66px}#gq span,#gq span .en{font-size:19px}#gq span{min-height:32px}#ga{gap:7px}#ga button{min-height:66px;font-size:28px}#ga button.long{font-size:21px}#gf{margin:3px 0}#gh{margin-top:8px}.gs{margin:4px 2px}}
+#ga.say{display:block;padding:10px 0 4px}#ga #gm{width:116px;height:116px;border-radius:58px;margin:auto;padding:0;background:var(--band);border:0}#gm svg{width:58px;height:58px;stroke:#fff}#gm svg path:first-child{fill:#fff}#ga #gm.rec{background:#c4281f}#ga #gm.y{background:#157a3c}#ga #gm.y::after{color:#fff;right:16px;top:8px}
+@media(max-height:740px){#ga.say{padding:4px 0 0}#ga #gm{width:96px;height:96px}}
 </style></head><body>
 <header><h1>រៀនអង់គ្លេស ចុចស្ដាប់</h1><button id="t-game" data-t="game" aria-pressed="false">🎮 ហ្គេម</button></header>
 <nav><button id="t-abc" data-t="abc" aria-pressed="true">ABC</button><button id="t-lesson-1" data-t="lesson-1" aria-pressed="false">មេរៀនទី ១</button><span class="gap"></span><button id="slow" aria-pressed="false">យឺត</button><button id="auto" aria-pressed="false">▶ ទាំងអស់</button></nav>
@@ -153,9 +155,9 @@ header{display:flex;align-items:center;gap:10px}header h1{flex:1}#t-game{min-hei
 <div><div class="tks"><button class="p tk" data-c="w-no"><b class="en" lang="en">No.</b><i>ណូ</i></button></div><p>ទេ</p></div></article><article class="s"><div class="side"><button class="p all" data-c="s-nope" aria-label="ស្ដាប់ទាំងប្រយោគ៖ Nope."><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button><button class="mic" type="button" aria-label="អាន ហើយពិនិត្យ៖ Nope."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button></div>
 <div><div class="tks"><button class="p tk" data-c="w-nope"><b class="en" lang="en">Nope.</b><i>ណូប</i></button></div><p>ទេ (និយាយធម្មតា ជាមួយមិត្តភក្ដិ)</p></div></article><article class="s"><div class="side"><button class="p all" data-c="s-thanks-thank-you" aria-label="ស្ដាប់ទាំងប្រយោគ៖ Thanks. / Thank you."><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button><button class="mic" type="button" aria-label="អាន ហើយពិនិត្យ៖ Thanks. / Thank you."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button></div>
 <div><div class="tks"><button class="p tk" data-c="w-thanks"><b class="en" lang="en">Thanks.</b><i>ថែង<small>ស</small></i></button><b class="en sl">/</b><button class="p tk" data-c="w-thank"><b class="en" lang="en">Thank</b><i>ថែង<small>ក</small></i></button><button class="p tk" data-c="w-you"><b class="en" lang="en">you.</b><i>យូ</i></button></div><p>អរគុណ (ន័យដូចគ្នា)</p></div></article></section>
-<section id="p-game" hidden><div class="gm"><button type="button" data-g="see">មើល → ទាយឈ្មោះ</button><button type="button" data-g="hear">ស្ដាប់ → រកអក្សរ</button></div>
+<section id="p-game" hidden><div class="gm"><button type="button" data-g="see">មើល → ទាយឈ្មោះ</button><button type="button" data-g="say">មើល → និយាយ 🎤</button></div>
 <p class="gs"><span>ត្រូវ <b id="gr">០</b></span><span>ត្រូវជាប់គ្នា <b id="gk">០</b></span></p>
-<button id="gq" type="button"></button><p id="gf" role="status"></p><div id="ga"></div><button id="gh" type="button">មិនដឹង ប្រាប់ខ្ញុំ</button></section>
+<button id="gq" type="button"></button><p id="gf" role="status"></p><article id="ga"></article><button id="gh" type="button"></button></section>
 </main>
 <div id="say" role="status" hidden></div>
 <script type="application/json" id="tm">{"s-today-is-wednesday-the-23rd-of-december-2026": [[0, 0.09], [1, 0.79], [2, 1.42], [3, 2.15], [4, 2.31], [5, 3.12], [6, 3.31], [7, 3.94]], "s-lesson-1-welcome": [[0, 0.17], [1, 0.7], [2, 1.3]], "s-what-is-your-full-name": [[0, 0.15], [1, 0.52], [2, 1.02], [3, 1.31], [4, 1.73]], "s-my-full-name-is-ron-sreyem": [[0, 0.08], [1, 0.58], [2, 1.04], [3, 1.5], [4, 1.89], [5, 2.54]], "s-what-is-your-family-name-last-name-surname": [[0, 0.12], [1, 0.64], [2, 1.03], [3, 1.4], [4, 2.33], [0, 3.28], [1, 3.71], [2, 4.1], [5, 4.72], [6, 5.71], [0, 6.66], [1, 7.1], [2, 7.5], [7, 7.93]], "s-my-family-name-is-ron": [[0, 0.16], [1, 0.43], [2, 1.06], [3, 1.38], [4, 1.79]], "s-what-is-your-name-first-name-given-name": [[0, 0.13], [1, 0.41], [2, 0.79], [3, 1.07], [0, 1.79], [1, 2.08], [2, 2.45], [4, 2.74], [5, 3.3], [0, 3.99], [1, 4.29], [2, 4.67], [6, 4.95], [7, 5.45]], "s-my-name-is-sreyem": [[0, 0.19], [1, 0.43], [2, 0.82], [3, 1.25]], "s-how-are-you": [[0, 0.12], [1, 0.7], [2, 1.25]], "s-how-are-you-doing": [[0, 0.12], [1, 0.69], [2, 1.2], [3, 1.56]], "s-how-have-you-been": [[0, 0.12], [1, 0.69], [2, 1.2], [3, 1.48]], "s-how-have-you-been-doing": [[0, 0.12], [1, 0.71], [2, 1.23], [3, 1.51], [4, 1.86]], "s-how-is-it-going": [[0, 0.16], [1, 0.54], [2, 0.95], [3, 1.22]], "s-how-is-your-day": [[0, 0.14], [1, 0.45], [2, 0.76], [3, 1.01]], "s-how-are-things": [[0, 0.15], [1, 0.47], [2, 0.73]], "s-how-is-the-world-keeping-you": [[0, 0.15], [1, 0.48], [2, 0.78], [3, 0.98], [4, 1.6], [5, 2.16]], "s-i-m-fine-thanks": [[0, 0.15], [1, 0.4], [2, 1.17]], "s-i-m-very-good-thanks": [[0, 0.12], [1, 0.71], [2, 1.26], [3, 1.84]], "s-i-m-very-well-thanks": [[0, 0.09], [1, 0.69], [2, 1.24], [3, 1.71]], "s-i-m-so-so-thanks": [[0, 0.14], [1, 0.38], [2, 1.3]], "s-i-m-doing-fine-thanks": [[0, 0.15], [1, 0.53], [2, 1.24], [3, 2.1]], "s-i-m-ok-thanks": [[0, 0.16], [1, 0.62], [2, 1.4]], "s-so-far-so-good-thanks": [[0, 0.12], [1, 0.64], [2, 1.05], [3, 1.44], [4, 2.14]], "s-i-ve-been-doing-fine-thanks": [[0, 0.15], [1, 0.52], [2, 1.03], [3, 1.76], [4, 2.47]], "s-yes": [[0, 0.16]], "s-yep-yeah-sure": [[0, 0.16], [1, 0.75], [2, 1.32]], "s-no": [[0, 0.21]], "s-nope": [[0, 0.2]], "s-thanks-thank-you": [[0, 0.11], [1, 0.99], [2, 1.67]]}</script>
@@ -184,7 +186,7 @@ document.querySelector('main').addEventListener('click',e=>{const b=e.target.clo
 const showSlow=()=>{$('slow').hidden=$('auto').hidden=view==='game';$('slow').setAttribute('aria-pressed',slow[view]);$('slow').textContent=view==='abc'?'យឺត':'មួយៗ'};
 $('slow').addEventListener('click',()=>{stop();slow[view]=!slow[view];showSlow();save('slow-'+view,slow[view]?1:0)});
 $('auto').addEventListener('click',()=>{if(auto)return stop();stop();auto=true;label();steps=[...document.querySelectorAll('section:not([hidden]) :is(.a,.ph,.w,.all)')].flatMap(plan);next()});
-const tab=t=>{stop();view=t;for(const b of document.querySelectorAll('[data-t]')){const o=b.dataset.t===t;b.setAttribute('aria-pressed',o);$('p-'+b.dataset.t).hidden=!o}showSlow();save('tab',t);clearTimeout(gt);if(t==='game')ask1()};
+const tab=t=>{stop();view=t;for(const b of document.querySelectorAll('[data-t]')){const o=b.dataset.t===t;b.setAttribute('aria-pressed',o);$('p-'+b.dataset.t).hidden=!o}showSlow();save('tab',t);clearTimeout(gt);closeSay();if(t==='game')ask1()};
 for(const b of document.querySelectorAll('[data-t]'))b.addEventListener('click',()=>{tab(b.dataset.t);scrollTo(0,0);history.replaceState(null,'','#'+b.dataset.t)});
 const ok=t=>t==='abc'||t==='lesson-1'||t==='game',fromHash=()=>{const h=location.hash.slice(1);if(ok(h))tab(h)};
 for(const k in slow){const v=load('slow-'+k);if(v!==null)slow[k]=v==='1'}
@@ -206,8 +208,8 @@ const align=(W,H)=>{const n=W.length,m=H.length,d=Array.from({length:n+1},()=>ne
 const judge=(W,alts)=>{const hit=new Set();for(const a of alts)for(const i of align(W.map(x=>x.w),norm(a)))hit.add(i);
   const segs=[...new Set(W.map(x=>x.seg))],full=segs.length>1&&segs.some(s=>W.every((x,i)=>x.seg!==s||hit.has(i)));
   return W.map((x,i)=>hit.has(i)?'ok':x.opt||full?'':'no')};
-let job=null;
-const words=m=>{const a=m.closest('article'),w=a.querySelector('.w[data-c]');if(m.dataset.k==='l'){const e=a.querySelector('.a'),t=e.dataset.c.slice(2);return[{w:'='+t,seg:0,el:e,c:e.dataset.c,show:t.toUpperCase()}]}if(w)return[{w:want(w.querySelector('b').textContent),seg:0,el:w,c:w.dataset.c,show:w.querySelector('b').textContent}];
+let job=null,heardOnce=false;
+const words=m=>{if(m.id==='gm')return[{w:'='+gq.l.c.slice(2),seg:0,el:$('gq'),c:gq.l.c,show:gq.l.t[0]}];const a=m.closest('article'),w=a.querySelector('.w[data-c]');if(m.dataset.k==='l'){const e=a.querySelector('.a'),t=e.dataset.c.slice(2);return[{w:'='+t,seg:0,el:e,c:e.dataset.c,show:t.toUpperCase()}]}if(w)return[{w:want(w.querySelector('b').textContent),seg:0,el:w,c:w.dataset.c,show:w.querySelector('b').textContent}];
   let seg=0;const r=[];for(const e of a.querySelector('.tks').children){if(e.matches('.sl')){seg++;continue}const t=e.querySelector('b').textContent,w=want(t);r.push({w,seg,el:e,c:e.dataset.c,show:t,opt:NAMES.includes(w)||t.startsWith('(')})}return r};
 const line=(t,x,c)=>{const e=document.createElement(t);if(c)e.className=c;e.textContent=x;return e};
 const wipe=()=>{for(const e of document.querySelectorAll('.ok,.no'))e.classList.remove('ok','no')};
@@ -222,7 +224,7 @@ const os=(navigator.userAgent.match(/Android [\d.]+|iPhone OS [\d_]+|iPad|Mac OS
 /* When the browser cannot listen: say so, and offer to check inside the phone. */
 const IOS=/iPhone|iPad/.test(navigator.userAgent)||(/Mac OS X/.test(navigator.userAgent)&&!/Chrome|Firefox/.test(navigator.userAgent)),WAY2=!!(navigator.mediaDevices&&window.Worker);
 const offer=(m,code)=>sheet(m,line('h3','browser នេះស្ដាប់មិនបាន','bad'),...(IOS?[line('p','iPhone៖ បើក Settings → General → Keyboard → Enable Dictation រួចសាកក្នុង Safari ម្ដងទៀត។')]:[]),...(WAY2?[line('p','សាកវិធីទី ២៖ ថត ហើយពិនិត្យក្នុងទូរស័ព្ទផ្ទាល់។ ត្រូវទាញយកម្ដងគត់ ប្រហែល ៤៤ MB (គួរប្រើ Wi-Fi)។')]:[line('p',HOWTO)]),line('p',`${code} · ${os} · ${br}`,'code'),acts(m,['បិទ',closeSay],WAY2?['ម្ដងទៀត',()=>listen(m)]:again(m),...(WAY2?[['វិធីទី ២',()=>{save('ear','2');go(m)},'main']]:[])));
-const grade=(m,W,alts,url)=>{const v=judge(W,alts),no=W.filter((x,i)=>v[i]==='no');wipe();W.forEach((x,i)=>v[i]&&x.el.classList.add(v[i]));
+const grade=(m,W,alts,url)=>{const v=judge(W,alts),no=W.filter((x,i)=>v[i]==='no');wipe();if(m.id==='gm')return spoken(!no.length,alts[0]);W.forEach((x,i)=>v[i]&&x.el.classList.add(v[i]));
   const heard=line('p','ឮថា៖ ');heard.append(line('b',alts[0].trim(),'en'));
   const hear=['ស្ដាប់',()=>{closeSay();m.closest('article').querySelector(m.dataset.k==='l'?'.a':'.all,.w').click()}],mine=url?[['សំឡេងខ្ញុំ',()=>{stop();snd.src=url;snd.playbackRate=1;snd.play().catch(()=>{})}]]:[['បិទ',closeSay]];
   const shut=line('button','✕','x');shut.type='button';shut.setAttribute('aria-label','បិទ');shut.addEventListener('click',closeSay);
@@ -236,8 +238,9 @@ const busy=(m,t)=>{const h=line('h3',t);sheet(m,h,acts(m,['បោះបង់',c
 
 /* Way 1: the browser's own speech recognition. */
 const finish=()=>{const j=job;if(!j||j.done||!j.rec)return;drop(j);try{j.rec.abort()}catch{}
-  if(j.alts.some(a=>a.trim()))return grade(j.m,j.W,j.alts);
+  if(j.alts.some(a=>a.trim())){heardOnce=true;return grade(j.m,j.W,j.alts)}
   if(j.err==='not-allowed')return bad(j.m,...DENY);
+  if(heardOnce)return bad(j.m,'មិនឮសំឡេងទេ','ដាក់ទូរស័ព្ទជិតមាត់ ហើយអានឲ្យឮជាងនេះ។');
   offer(j.m,`${j.err||'none'} ${j.log.join('>')||'-'}`)};
 const end=()=>{const j=job;if(!j||j.done)return;if(j.halt)return j.halt();try{j.rec.stop()}catch{}clearTimeout(j.quiet);clearTimeout(j.end);busy(j.m,'កំពុងពិនិត្យ…');j.end=setTimeout(finish,7000)};
 const listen=m=>{stop();closeSay();wipe();if(!SR)return offer(m,'no-api');
@@ -250,7 +253,7 @@ const listen=m=>{stop();closeSay();wipe();if(!SR)return offer(m,'no-api');
   rec.onerror=e=>{j.err=e.error;if(e.error!=='no-speech'&&e.error!=='aborted'&&job===j)finish()};
   rec.onend=()=>{if(job===j)finish()};
   m.classList.add('rec');sheet(m,line('h3','កំពុងស្ដាប់… '+say(W)),ask(W),live,acts(m,['បោះបង់',closeSay],['រួចហើយ',end,'main']));
-  m.closest('article').scrollIntoView({block:'center'});wait(9000);
+  if(m.id!=='gm')m.closest('article').scrollIntoView({block:'center'});wait(9000);
   try{rec.start()}catch{j.err='start';finish()}};
 
 /* Way 2: record here, then recognise the words on this phone (Whisper, downloaded once). */
@@ -269,7 +272,7 @@ const record=async m=>{stop();closeSay();wipe();const W=words(m),j=job={m,W,done
   if(job!==j)return off();
   wake();const SRATE=cx.sampleRate,parts=[],src=cx.createMediaStreamSource(st),sp=cx.createScriptProcessor(2048,1,1);
   const bar=line('div','','bar');bar.append(line('i',''));m.classList.add('rec');
-  sheet(m,line('h3','កំពុងថត… '+say(W)),ask(W),bar,acts(m,['បោះបង់',closeSay],['រួចហើយ',()=>end(),'main']));m.closest('article').scrollIntoView({block:'center'});
+  sheet(m,line('h3','កំពុងថត… '+say(W)),ask(W),bar,acts(m,['បោះបង់',closeSay],['រួចហើយ',()=>end(),'main']));if(m.id!=='gm')m.closest('article').scrollIntoView({block:'center'});
   let n=0,last=0,floor=0,top=0;
   sp.onaudioprocess=e=>{if(job!==j||j.done)return off();const d=e.inputBuffer.getChannelData(0);parts.push(new Float32Array(d));n+=d.length;let v=0;for(const x of d)v+=x*x;v=Math.sqrt(v/d.length);top=Math.max(top,v);
     bar.firstChild.style.width=Math.min(100,Math.sqrt(v)*180)+'%';const t=n/SRATE;floor=t<.25?Math.max(.006,Math.min(.03,v*2.5)):floor||.006;if(t>=.25&&v>floor)last=t;if((last&&t-last>2.3)||t>25||(!last&&t>9))j.halt()};
@@ -290,31 +293,36 @@ const go=m=>load('ear')==='2'&&WAY2?record(m):listen(m);
 document.querySelector('main').addEventListener('click',e=>{const m=e.target.closest('.mic');if(m){if(job?.m===m)end();else go(m)}else if(e.target.closest('.p'))closeSay()});
 document.querySelector('nav').addEventListener('click',()=>{closeSay();wipe()});
 
-/* Letter game: random, never ends. Missed letters come back after three turns and then more often; a letter not seen for a while also moves up. */
+/* Letter game: random, never ends. Missed letters come back after three turns and then more often; a letter not seen for a while also moves up.
+   see: pick the letter's name from four. say: speak the name, checked by the same listening code as the lesson microphones. */
 const LT=[...document.querySelectorAll('#p-abc .card')].map(c=>({c:c.querySelector('.a').dataset.c,t:c.querySelector('.big').textContent,n:c.querySelector('.a strong').innerHTML,v:c.classList.contains('v'),pic:c.querySelector('.w .pic').textContent,word:c.querySelector('.w .wt b').textContent}));
 let G={mode:'see',w:{}},gq=null,gt=0,right=0,run=0,turn=0,seen=[],back=[];try{G={...G,...JSON.parse(load('game')||'{}')}}catch{}
-const km=n=>String(n).replace(/\d/g,d=>'០១២៣៤៥៦៧៨៩'[d]),rnd=a=>a[Math.floor(Math.random()*a.length)],mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const km=n=>String(n).replace(/\d/g,d=>'០១២៣៤៥៦៧៨៩'[d]),mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const hearIt=l=>{stop();steps=[{c:l.c}];next()},tell=(t,k='')=>{$('gf').textContent=t;$('gf').className=k};
 const pick=()=>{const i=back.findIndex(x=>x.at<=turn);if(i>=0)return back.splice(i,1)[0].l;
   const P=LT.filter(l=>!seen.includes(l)&&!back.some(x=>x.l===l)),W=P.map(l=>(G.w[l.c]??3)*(1+(turn-(l.at??0))/20)**3);let r=Math.random()*W.reduce((a,b)=>a+b,0);for(let j=0;j<P.length;j++)if((r-=W[j])<0)return P[j];return P[P.length-1]};
-const SPKR=document.querySelector('.w .sp').outerHTML;
-const face=()=>{const q=$('gq'),see=G.mode==='see',done=gq.done;q.className=(gq.l.v&&(see||done)?'v ':'')+(see?'':'hear ')+(done?'done':'');q.disabled=see&&!done;
-  q.innerHTML=see||done?`<b class="en" lang="en">${gq.l.t}</b><span></span>`:SPKR+'<span>ចុចស្ដាប់ម្ដងទៀត</span>';
-  q.setAttribute('aria-label',see||done?gq.l.t:'ស្ដាប់ម្ដងទៀត');if(done){const s=q.lastChild;s.innerHTML=`<strong>${gq.l.n}</strong> · `;if(gq.l.pic!=='0')s.append(gq.l.pic+' ');const w=document.createElement('b');w.className='en';w.lang='en';w.textContent=gq.l.word;s.append(w)}};
-const ask1=()=>{clearTimeout(gt);turn++;const l=pick();l.at=turn;seen=[l,...seen].slice(0,4);gq={l,miss:false,done:false};face();tell(G.mode==='see'?'អក្សរនេះឈ្មោះអ្វី?':'អក្សរណា?');$('gh').disabled=false;
-  $('ga').replaceChildren(...mix([l,...mix(LT.filter(x=>x!==l)).slice(0,3)]).map(x=>{const b=document.createElement('button');b.type='button';b.dataset.l=x.c;if(G.mode==='see'){b.innerHTML=x.n;if(b.textContent.length>8)b.className='long'}else{b.innerHTML='<b class="en" lang="en"></b>';b.firstChild.textContent=x.t}return b}));
-  if(G.mode==='hear')hearIt(l)};
-const missed=()=>{if(gq.miss)return;gq.miss=true;run=0;G.w[gq.l.c]=Math.min(6,(G.w[gq.l.c]??3)+2);back.push({l:gq.l,at:turn+4})};
-const settle=()=>{gq.done=true;$('gh').disabled=true;for(const b of $('ga').children){b.disabled=true;if(b.dataset.l===gq.l.c)b.classList.add('y')}
+/* The card shows the letter; its name and word appear once told (told) or answered (done). */
+const face=()=>{const q=$('gq'),open=gq.done||gq.told;q.className=(gq.l.v?'v ':'')+(open?'done':'');q.disabled=!open;q.setAttribute('aria-label',gq.l.t);
+  q.innerHTML=`<b class="en" lang="en">${gq.l.t}</b><span></span>`;if(open){const s=q.lastChild;s.innerHTML=`<strong>${gq.l.n}</strong> · `;if(gq.l.pic!=='0')s.append(gq.l.pic+' ');const w=document.createElement('b');w.className='en';w.lang='en';w.textContent=gq.l.word;s.append(w)}
+  $('gh').disabled=gq.done;$('gh').textContent=gq.told?'អក្សរបន្ទាប់ →':'មិនដឹង ប្រាប់ខ្ញុំ'};
+const ask1=()=>{clearTimeout(gt);closeSay();turn++;const l=pick();l.at=turn;seen=[l,...seen].slice(0,4);gq={l,miss:0,done:false,told:false};face();const say=G.mode==='say';tell(say?'ចុច 🎤 រួចអានឈ្មោះអក្សរនេះ':'អក្សរនេះឈ្មោះអ្វី?');$('ga').className=say?'say':'';
+  if(say){const b=document.createElement('button');b.type='button';b.id='gm';b.className='mic';b.setAttribute('aria-label','អានឈ្មោះអក្សរ ហើយពិនិត្យ');b.innerHTML=document.querySelector('.mics .mic svg').outerHTML;return $('ga').replaceChildren(b)}
+  $('ga').replaceChildren(...mix([l,...mix(LT.filter(x=>x!==l)).slice(0,3)]).map(x=>{const b=document.createElement('button');b.type='button';b.dataset.l=x.c;b.innerHTML=x.n;if(b.textContent.length>8)b.className='long';return b}))};
+const missed=()=>{if(gq.miss++)return;run=0;$('gk').textContent=km(0);G.w[gq.l.c]=Math.min(6,(G.w[gq.l.c]??3)+2);back.push({l:gq.l,at:turn+4});save('game',JSON.stringify(G))};
+const reveal=()=>{gq.told=true;face();hearIt(gq.l)};
+const settle=()=>{gq.done=true;for(const b of $('ga').children){b.disabled=true;if(b.dataset.l===gq.l.c||b.id==='gm')b.classList.add('y')}
   if(!gq.miss)G.w[gq.l.c]=Math.max(2,(G.w[gq.l.c]??3)-1);$('gr').textContent=km(right);$('gk').textContent=km(run);save('game',JSON.stringify(G));face();hearIt(gq.l);gt=setTimeout(ask1,gq.miss?3000:2000)};
-$('ga').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||gq.done)return;
-  if(b.dataset.l===gq.l.c){if(!gq.miss){right++;run++}tell(run&&run%10===0?`ត្រូវ ${km(run)} ដងជាប់គ្នា! ពូកែណាស់ 👏`:'✓ ត្រូវហើយ!','y');settle()}
-  else{b.classList.add('n');b.disabled=true;missed();$('gk').textContent=km(run);tell('✕ មិនមែនទេ សាកម្ដងទៀត','n');if(G.mode==='hear')hearIt(gq.l)}});
-$('gh').addEventListener('click',()=>{if(gq.done)return;missed();tell('ចាំមើល៖ នេះជាចម្លើយ','n');settle()});
-$('gq').addEventListener('click',()=>{if(gq.done||G.mode==='hear')hearIt(gq.l)});
+const win=()=>{if(!gq.miss){right++;run++}tell(run&&run%10===0?`ត្រូវ ${km(run)} ដងជាប់គ្នា! ពូកែណាស់ 👏`:'✓ ត្រូវហើយ!','y');settle()};
+/* Spoken answer. The second miss gives the name away, so nobody gets stuck. */
+const spoken=(good,heard)=>{closeSay();if(gq.done)return;if(good)return win();missed();const h=heard.trim().slice(0,24);
+  if(gq.miss>1||gq.told){tell(`✕ ឮថា «${h}»។ ស្ដាប់ រួចអានតាម`,'n');reveal()}else tell(`✕ ឮថា «${h}»។ សាកម្ដងទៀត`,'n')};
+$('ga').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||gq.done||b.id==='gm')return;
+  if(b.dataset.l===gq.l.c)win();else{b.classList.add('n');b.disabled=true;missed();tell('✕ មិនមែនទេ សាកម្ដងទៀត','n')}});
+$('gh').addEventListener('click',()=>{if(gq.done)return;closeSay();if(gq.told)return ask1();missed();if(G.mode==='say'){tell('ស្ដាប់ រួចចុច 🎤 អានតាម');return reveal()}tell('ចាំមើល៖ នេះជាចម្លើយ','n');settle()});
+$('gq').addEventListener('click',()=>{if(gq.done||gq.told){closeSay();hearIt(gq.l)}});
 const gmode=m=>{G.mode=m;for(const b of document.querySelectorAll('[data-g]'))b.setAttribute('aria-pressed',b.dataset.g===m);save('game',JSON.stringify(G))};
 for(const b of document.querySelectorAll('[data-g]'))b.addEventListener('click',()=>{stop();gmode(b.dataset.g);ask1()});
-gmode(G.mode==='hear'?'hear':'see');
+gmode(G.mode==='see'?'see':'say');
 addEventListener('hashchange',fromHash);if(ok(location.hash.slice(1)))fromHash();else tab(ok(load('tab'))?load('tab'):'abc');
 }
 </script></body></html>
